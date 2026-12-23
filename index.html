@@ -47,11 +47,11 @@ a{color:var(--blue)}
 .flight .sub{margin:0 0 22px; font-size:.9rem; color:var(--mute)}
 .track{position:relative; height:64px; margin:0 14px}
 .rail{position:absolute; left:0; right:0; top:38px; height:4px; background:var(--line); border-radius:2px}
-.fill{position:absolute; left:0; top:0; bottom:0; width:calc(var(--p)*1%); background:var(--blue); border-radius:2px}
+.fill{position:absolute; left:0; top:0; bottom:0; width:calc(var(--p)*1%); background:#ee8a1f; border-radius:2px}
 .mark{position:absolute; top:32px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#fff; border:3px solid var(--line)}
 .mark.on{border-color:var(--sun); background:var(--sun)}
 .mark span{position:absolute; top:22px; left:50%; transform:translateX(-50%); font-size:.8rem; color:var(--mute); white-space:nowrap}
-.plane{position:absolute; top:4px; left:calc(var(--p)*1%); width:44px; height:44px; margin-left:-22px; color:var(--navy); transition:left .25s ease}
+.plane{position:absolute; top:26px; left:calc(var(--p)*1%); width:28px; height:28px; margin-left:-14px; color:var(--navy); transition:left .25s ease}
 .flight input[type=range]{width:100%; margin:18px 0 6px; accent-color:var(--blue)}
 #msg{margin:6px 0 0; min-height:1.8em; font-weight:700; color:var(--navy)}
 
@@ -80,6 +80,18 @@ h2.sec{font-size:clamp(1.4rem,3.2vw,1.9rem); color:var(--navy); margin:0 0 8px; 
 .mini span{font-size:.92rem}
 
 
+
+
+/* screenshots on a dark band so the light-blue app screens stand out */
+section.dark{background:var(--navy); color:#d6e6f3}
+section.dark h2.sec{color:#fff}
+section.dark .sec-lead, section.dark .shot figcaption{color:#b9d3e8}
+section.dark .shot img{border:3px solid #fff; border-radius:10px}
+section.dark .shot .ph{background:rgba(255,255,255,.08); color:#b9d3e8; border-color:rgba(255,255,255,.35)}
+section.dark .mini div{border-top-color:rgba(255,255,255,.3)}
+section.dark .mini b{color:#fff}
+
+
 ul.plain{margin:0; padding-left:1.3em}
 ul.plain li{margin:6px 0}
 .who{display:flex; flex-wrap:wrap; gap:12px}
@@ -98,9 +110,10 @@ th{width:28%; background:var(--sky); color:var(--navy)}
 .todo{background:#fff3d6; padding:0 4px; border-radius:3px}
 
 
-footer{background:var(--navy); color:#d6e6f3; padding:36px 0; font-size:.9rem}
-footer p{margin:6px 0}
-footer .goal{color:#fff; font-size:1rem; margin-bottom:14px}
+footer{background:var(--navy); color:#d6e6f3; padding:40px 0; font-size:.95rem; text-align:center}
+footer p{margin:4px 0}
+footer .fname{color:#fff; font-weight:900; font-size:1.05rem}
+footer .note{margin-top:14px; font-size:.85rem; opacity:.85}
 
 
 @media (prefers-reduced-motion:reduce){
@@ -120,7 +133,7 @@ footer .goal{color:#fff; font-size:1rem; margin-bottom:14px}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">マイ貯金プラン<small>チーム：アバンジャー（1F）</small></div>
+    <div class="brand">マイ貯金プラン<small>アバンジャー</small></div>
     <nav aria-label="ページ内メニュー">
       <a href="#features">機能</a>
       <a href="#background">開発背景</a>
@@ -135,22 +148,20 @@ footer .goal{color:#fff; font-size:1rem; margin-bottom:14px}
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1>目標までの距離を、飛行機が教えてくれる。</h1>
+      <h1>毎月の貯金額を確認して、<br>無理なく楽しく貯金を始めましょう！</h1>
       <p class="lead">目標・金額・期間を入力するだけで、1か月に必要な貯金額を自動で計算します。応援キャラクターのパイロットが、声と効果音であなたを前向きに励まします。</p>
       <a class="cta" href="#overview">作品概要を見る</a>
 
 
       <div class="flight">
         <h2>進み具合を動かしてみよう</h2>
-        <p class="sub">貯金の進み具合は飛行機の位置で表示されます。25%・50%・75%に届くとお祝いの演出が出ます。</p>
+        <p class="sub">貯金の進み具合は、スタートからゴールへ進む線と矢印で表示されます。25%・50%・75%に届くとお祝いの演出が出ます。</p>
         <div class="track" id="track" style="--p:40">
           <div class="rail"><div class="fill"></div></div>
           <div class="mark" style="left:25%" data-at="25"><span>25%</span></div>
           <div class="mark" style="left:50%" data-at="50"><span>50%</span></div>
           <div class="mark" style="left:75%" data-at="75"><span>75%</span></div>
-          <svg class="plane" viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="currentColor" d="M44 24c0-1.7-1.3-3-3-3H29L20 6h-4l5 15H11l-4-5H4l3 8-3 8h3l4-5h10l-5 15h4l9-15h12c1.7 0 3-1.3 3-3z"/>
-          </svg>
+          <svg class="plane" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M4 2l22 12L4 26z"/></svg>
         </div>
         <input type="range" id="range" min="0" max="100" value="40" aria-label="貯金の進み具合（％）">
         <p id="msg" aria-live="polite"></p>
@@ -173,8 +184,8 @@ footer .goal{color:#fff; font-size:1rem; margin-bottom:14px}
           <p>月収と毎月の支出（水道代・電気代・ガス代・保険料・生活費）から、目標を達成できるかを判定します。足りない場合は、前向きなメッセージでおすすめの方法を提案します。</p>
         </div>
         <div class="feature">
-          <h3>飛行機で進捗表示</h3>
-          <p>貯金の進み具合を飛行機のイラストで表示します。25%・50%・75%に届くと、カードと紙ふぶきでお祝いします。</p>
+          <h3>進捗表示とお祝い</h3>
+          <p>貯金の進み具合を、スタートからゴールへ進む線と矢印、パーセントで表示します。25%・50%・75%に届くと、パイロットがカードと紙ふぶきでお祝いします。</p>
         </div>
         <div class="feature">
           <h3>履歴と「つづきから」</h3>
@@ -185,22 +196,34 @@ footer .goal{color:#fff; font-size:1rem; margin-bottom:14px}
   </section>
 
 
-  <section class="alt" id="screens">
+  <section class="dark" id="screens">
     <div class="wrap">
       <h2 class="sec">アプリ画面のイメージ</h2>
       <p class="sec-lead">すべての画面で色・見出し・カードのデザインをそろえ、画面が変わるときはフェードで切り替えます。</p>
       <div class="shots">
         <figure class="shot">
-          <img src="screen1.png" alt="ホーム画面" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここにホーム画面の画像（screen1.png）</div>'">
-          <figcaption>ホーム画面（今日のひとこと）</figcaption>
+          <img src="screen1.png" alt="ホーム画面" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここに画像（screen1.png）</div>'">
+          <figcaption>ホーム画面（今日のひとこと・進捗）</figcaption>
         </figure>
         <figure class="shot">
-          <img src="screen2.png" alt="進捗画面" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここに進捗画面の画像（screen2.png）</div>'">
-          <figcaption>貯金の進捗画面（飛行機）</figcaption>
+          <img src="screen2.png" alt="目標設定の画面" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここに画像（screen2.png）</div>'">
+          <figcaption>目標設定（目標・金額・期間を入力）</figcaption>
         </figure>
         <figure class="shot">
-          <img src="screen3.png" alt="お祝い画面" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここにお祝い画面の画像（screen3.png）</div>'">
-          <figcaption>お祝い画面（カードと紙ふぶき）</figcaption>
+          <img src="screen3.png" alt="判定結果の画面" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここに画像（screen3.png）</div>'">
+          <figcaption>判定結果（足りない分とおすすめの方法）</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screen4.png" alt="25%達成のお祝い" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここに画像（screen4.png）</div>'">
+          <figcaption>25%達成のお祝い（カードと紙ふぶき）</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screen5.png" alt="貯金のグラフ" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここに画像（screen5.png）</div>'">
+          <figcaption>貯金のグラフ（目標金額との比較）</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screen6.png" alt="目標達成の画面" onerror="this.outerHTML='<div class=&quot;ph&quot;>ここに画像（screen6.png）</div>'">
+          <figcaption>目標達成（「次の目標へ」）</figcaption>
         </figure>
       </div>
       <div class="mini">
@@ -258,7 +281,7 @@ footer .goal{color:#fff; font-size:1rem; margin-bottom:14px}
       </details>
       <details>
         <summary>入力したデータは保存されますか？</summary>
-        <p>はい。データを保存して、「つづきから」始められます。</p>
+        <p>はい。データを保存して「つづきから」始められます。</p>
       </details>
     </div>
   </section>
@@ -270,11 +293,12 @@ footer .goal{color:#fff; font-size:1rem; margin-bottom:14px}
       <p class="sec-lead"> </p>
       <table>
         <tr><th>作品名</th><td>マイ貯金プラン</td></tr>
-        <tr><th>制作チーム</th><td>アバンジャー（メンバー数：2名）</td></tr>
-        <tr><th>制作期間</th><td><span class="todo">202X年〇月 ～ 202X年〇月</span></td></tr>
+        <tr><th>制作チーム</th><td>アバンジャー（メンバー数：5名）</td></tr>
+        <tr><th>制作期間</th><td>2026年9月 ～ 2027年2月</td></tr>
         <tr><th>使用技術・言語</th><td>C言語 / DXライブラリ / Visual Studio / GitHub・Git</td></tr>
         <tr><th>使用したAIツール</th><td>Adobe Firefly（キャラクター画像）/ ElevenLabs（効果音・キャラクターの声）</td></tr>
-        <tr><th>動作環境</th><td><span class="todo">Windows 11 など（実際の環境に書き換え）</span></td></tr>
+        <tr><th>動作環境</th><td>Windows 11</td></tr>
+        <tr><th>意気込み</th><td>チームで協力して利用者が楽しく貯金管理をできるシステムを作っていきたい。</td></tr>
       </table>
     </div>
   </section>
@@ -283,9 +307,10 @@ footer .goal{color:#fff; font-size:1rem; margin-bottom:14px}
 
 <footer>
   <div class="wrap">
-    <p class="goal">チームで協力して、利用者が楽しく貯金管理をできるシステムを作っていきたい。</p>
-    <p>※本ページは授業課題の作品紹介ページです。</p>
-    <p>※キャラクター画像・効果音・音声はAIツールで生成しています。</p>
+    <p class="fname">マイ貯金プラン</p>
+    <p>Digital Works / Team Avengers</p>
+    <p>© 2026 Student Project</p>
+    <p class="note">※本ページは授業課題の作品紹介ページです。</p>
   </div>
 </footer>
 
